@@ -1,0 +1,24 @@
+# датасети (CIFAR-10 / CIFAR-100 завантажуються автоматично)
+data/
+
+# кеш ознак CLIP (перераховується при першому запуску)
+*.pt
+
+# архіви
+*.zip
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# віртуальні середовища
+.venv/
+venv/
+env/
+
+# IDE / ОС
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
