@@ -1,0 +1,17 @@
+# PyTorch with CUDA 12.1 (remove this line for CPU-only)
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1
+torchvision==0.20.1
+
+# CLIP and its dependencies
+ftfy==6.3.1
+regex
+tqdm
+git+https://github.com/openai/CLIP.git
+
+# notebook
+numpy==2.0.2
+pillow==11.3.0
+matplotlib==3.9.4
+scikit-learn==1.6.1
+scikit-image==0.24.0

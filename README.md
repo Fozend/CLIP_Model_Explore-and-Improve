@@ -1,41 +1,30 @@
 # clip-explore-and-improve
 
-Ознайомлення з моделлю CLIP і спроби покращити її точність на CIFAR-10.
+Exploring CLIP and improving its accuracy on CIFAR-10.
 
-- Стаття: Radford et al., *Learning Transferable Visual Models From Natural Language Supervision*, 2021. [arXiv:2103.00020](https://arxiv.org/abs/2103.00020)
-- Код: [github.com/openai/CLIP](https://github.com/openai/CLIP)
+Paper: Radford et al., *Learning Transferable Visual Models From Natural Language Supervision*, 2021 ([arXiv:2103.00020](https://arxiv.org/abs/2103.00020)). Code: [openai/CLIP](https://github.com/openai/CLIP).
 
-## Про CLIP
+## About CLIP
 
-Звичайні моделі зору вчаться на фіксованому наборі класів. Щоб додати новий клас, потрібні нові розмічені дані.
-CLIP (Contrastive Language-Image Pre-training) вчиться на 400 млн пар «зображення + підпис» з інтернету і визначає, який текст відповідає якому зображенню.
+CLIP trains an image encoder and a text encoder on 400M image–caption pairs with a contrastive loss: matching pairs in a batch get high cosine similarity, all others low. A new class needs no retraining: write a prompt like `a photo of a dog.` and pick the class whose text is most similar to the image (zero-shot).
 
-- **Два енкодери.** Енкодер зображень (ResNet або ViT) і текстовий Transformer переводять картинку й текст у вектори однієї розмірності. Скалярний добуток нормованих векторів дає їхню косинусну схожість.
-- **Контрастне навчання.** У батчі з N пар модель збільшує схожість N правильних пар і зменшує схожість решти N² − N. Функція втрат — симетрична крос-ентропія. За обчисленнями така ціль приблизно у 12 разів ефективніша, ніж генерувати підпис.
-- **Zero-shot.** Для кожного класу пишеться підказка, наприклад `a photo of a dog.`. Відповіддю вважається клас із найбільшою схожістю. Щоб додати новий клас, досить дописати ще одне речення.
+## What was done
 
-## Що зроблено
+- Ran the official demo (image–text similarity, zero-shot on CIFAR-100)
+- Tried three improvements on CIFAR-10 (train 10k / val 5k from the official train set, official 10k test): prompt choice, logistic regression on frozen CLIP features (linear probe), and a larger model (ViT-L/14)
+- Tested the model on my own photo (you can upload your own, rename it to "my_image.jpg and ran last cell)
 
-1. Запущено офіційне демо: схожість між зображеннями й текстами, zero-shot на CIFAR-100.
-2. Перевірено три покращення на CIFAR-10. Вибірки: train 10 000, validation 5 000 (обидві з офіційного train), test 10 000 (офіційний test).
-   - підбір текстових підказок (назва класу / `a photo of a {}.` / ансамбль 8 шаблонів);
-   - логістична регресія на заморожених ознаках CLIP (linear probe), `C` обирається за validation;
-   - більша модель: ViT-L/14 замість ViT-B/32.
-3. Модель перевірено на власному фото.
+## Results (CIFAR-10 test)
 
-## Результати (CIFAR-10 test)
+| Setup | Accuracy |
+|---|---|
+| ViT-B/32, `a photo of a {}.` (baseline) | 88.29% |
+| ViT-B/32, ensemble of 8 prompts | 89.44% |
+| ViT-B/32, linear probe | 94.26% |
+| ViT-L/14, `a photo of a {}.` | 95.20% |
+| ViT-L/14, linear probe | **97.85%** |
 
-| Варіант | Точність | Різниця |
-|---|---|---|
-| ViT-B/32, `a photo of a {}.` (базовий) | 88.29% | — |
-| ViT-B/32, ансамбль 8 шаблонів | 89.44% | +1.15 |
-| ViT-B/32, логістична регресія, C=0.1 | 94.26% | +5.97 |
-| ViT-L/14, `a photo of a {}.` | 95.20% | +6.91 |
-| ViT-L/14, логістична регресія, C=0.1 | **97.85%** | **+9.56** |
-
-## Запуск
-
-Потрібен Python 3.9+. Для частини з ViT-L/14 потрібен GPU з CUDA.
+## Run (you can also install packets in jupyter notebook, but terminal installation is more recommended)
 
 ```bash
 pip install torch torchvision ftfy regex tqdm scikit-learn scikit-image matplotlib
@@ -43,4 +32,4 @@ pip install git+https://github.com/openai/CLIP.git
 jupyter notebook lab6.ipynb
 ```
 
-CIFAR-10 і CIFAR-100 завантажуються автоматично. Ознаки зображень зберігаються у `feats_*.pt`, тож повторний запуск їх не перераховує.
+ViT-L/14 needs a CUDA GPU. Datasets download automatically; image features are cached in `feats_*.pt`.
