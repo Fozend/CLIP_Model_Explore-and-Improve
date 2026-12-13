@@ -10,6 +10,7 @@ tqdm
 git+https://github.com/openai/CLIP.git
 
 # notebook
+notebook
 numpy==2.0.2
 pillow==11.3.0
 matplotlib==3.9.4

@@ -14,7 +14,7 @@ CLIP trains an image encoder and a text encoder on 400M image–caption pairs wi
 
 - Ran the official demo (image–text similarity, zero-shot on CIFAR-100)
 - Tried three improvements on CIFAR-10 (train 10k / val 5k from the official train set, official 10k test): prompt choice, logistic regression on frozen CLIP features (linear probe), and a larger model (ViT-L/14)
-- Tested the model on my own photo (you can upload your own, rename it to "my_image.jpg and ran last cell)
+- Tested the model on my own photo (you can upload your own, rename it to "my_image.jpg" and run last cell)
 
 ## Results (CIFAR-10 test)
 
@@ -26,7 +26,7 @@ CLIP trains an image encoder and a text encoder on 400M image–caption pairs wi
 | ViT-L/14, `a photo of a {}.` | 95.20% |
 | ViT-L/14, linear probe | **97.85%** |
 
-## Run (you can also install packets in jupyter notebook, but terminal installation is more recommended)
+## Run (you can also install packages in jupyter notebook, but terminal installation is more recommended)
 
 ```bash
 pip install -r requirements.txt
