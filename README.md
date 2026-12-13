@@ -1,12 +1,14 @@
 # clip-explore-and-improve
 
-Exploring CLIP and improving its accuracy on CIFAR-10.
+Exploring CLIP and improving its accuracy on CIFAR-10
 
-Paper: Radford et al., *Learning Transferable Visual Models From Natural Language Supervision*, 2021 ([arXiv:2103.00020](https://arxiv.org/abs/2103.00020)). Code: [openai/CLIP](https://github.com/openai/CLIP).
+> **Note:** this is a demo project for a university course, so the notebook mixes Ukrainian and English
+
+Paper: Radford et al., *Learning Transferable Visual Models From Natural Language Supervision*, 2021 ([arXiv:2103.00020](https://arxiv.org/abs/2103.00020)). Code: [openai/CLIP](https://github.com/openai/CLIP)
 
 ## About CLIP
 
-CLIP trains an image encoder and a text encoder on 400M image–caption pairs with a contrastive loss: matching pairs in a batch get high cosine similarity, all others low. A new class needs no retraining: write a prompt like `a photo of a dog.` and pick the class whose text is most similar to the image (zero-shot).
+CLIP trains an image encoder and a text encoder on 400M image–caption pairs with a contrastive loss: matching pairs in a batch get high cosine similarity, all others low. A new class needs no retraining: write a prompt like `a photo of a dog.` and pick the class whose text is most similar to the image (zero-shot)
 
 ## What was done
 
@@ -27,9 +29,8 @@ CLIP trains an image encoder and a text encoder on 400M image–caption pairs wi
 ## Run (you can also install packets in jupyter notebook, but terminal installation is more recommended)
 
 ```bash
-pip install torch torchvision ftfy regex tqdm scikit-learn scikit-image matplotlib
-pip install git+https://github.com/openai/CLIP.git
+pip install -r requirements.txt
 jupyter notebook lab6.ipynb
 ```
 
-ViT-L/14 needs a CUDA GPU. Datasets download automatically; image features are cached in `feats_*.pt`.
+ViT-L/14 needs a CUDA GPU. Datasets download automatically, image features are cached in `feats_*.pt`
